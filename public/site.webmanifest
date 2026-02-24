@@ -1,0 +1,19 @@
+{
+  "name": "Kalpatatva – Pure Organic Goodness",
+  "short_name": "Kalpatatva",
+  "description": "Certified organic millets, rice, and spices sourced directly from Indian farmers. Nourishing your family the way nature intended.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#15803d",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["food", "health", "shopping"],
+  "lang": "en-IN"
+}
