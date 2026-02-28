@@ -40,7 +40,7 @@ export default function Navbar() {
               <Leaf className="w-5 h-5 text-white" />
             </div>
             <span className="font-display text-xl font-bold text-brand-800">
-              Kalpa<span className="text-earth-500">tatva</span>
+            <span className={cn(scrolled ? "text-brand-800" : "text-white")}>Kalpa</span><span className="text-earth-500">tatva</span>
             </span>
           </a>
 

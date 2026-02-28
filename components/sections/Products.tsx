@@ -2,36 +2,34 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { products, categories } from "@/lib/products";
-import { CheckCircle2, ChevronDown, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 function ProductCard({ product }: { product: (typeof products)[0] }) {
-  const [expanded, setExpanded] = useState(false);
-
   return (
-    <Card className="group overflow-hidden hover:-translate-y-1 transition-all duration-300 border-0 shadow-md hover:shadow-xl">
-      {/* Image */}
-      <div className="relative h-52 overflow-hidden">
-        <Image
-          src={product.image}
-          alt={product.name}
-          fill
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
-          unoptimized
-        />
+    <Link href={`/${product.id}`}>
+      <Card className="group cursor-pointer overflow-hidden hover:-translate-y-1 transition-all duration-300 border-0 shadow-md hover:shadow-xl h-full">
+      <div className="relative h-52 overflow-hidden rounded-t-2xl">
+        <div className="absolute inset-0 pointer-events-none transition-transform duration-500 group-hover:scale-105">
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            className="object-cover"
+            unoptimized
+          />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
 
-        {/* Category tag */}
         <div className="absolute top-3 left-3">
           <span className="bg-brand-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full">
             Organic
           </span>
         </div>
 
-        {/* Tags */}
         <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
           {product.tags.slice(0, 2).map((tag) => (
             <span
@@ -51,38 +49,15 @@ function ProductCard({ product }: { product: (typeof products)[0] }) {
         <h3 className="font-display text-xl font-bold text-gray-900 mb-2">
           {product.name}
         </h3>
-
-        <p className={cn(
-          "text-sm text-gray-600 leading-relaxed transition-all duration-300",
-          expanded ? "" : "line-clamp-3"
-        )}>
+        <p className="text-sm text-gray-600 leading-relaxed line-clamp-3">
           {product.description}
         </p>
-
-        {/* Benefits */}
-        {expanded && (
-          <div className="mt-4 grid grid-cols-2 gap-1.5">
-            {product.benefits.map((benefit) => (
-              <div key={benefit} className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-brand-600 shrink-0" />
-                <span className="text-xs text-gray-700">{benefit}</span>
-              </div>
-            ))}
-          </div>
-        )}
-
-        <button
-          onClick={() => setExpanded(!expanded)}
-          className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-700 transition-colors"
-        >
-          {expanded ? (
-            <>Less info <ChevronUp className="w-3.5 h-3.5" /></>
-          ) : (
-            <>More info <ChevronDown className="w-3.5 h-3.5" /></>
-          )}
-        </button>
+        <p className="mt-3 text-xs font-semibold text-brand-600">
+          View details
+        </p>
       </CardContent>
     </Card>
+    </Link>
   );
 }
 
